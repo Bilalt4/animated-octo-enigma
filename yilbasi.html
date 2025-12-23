@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Yıl Dileğim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(180deg, #0c1b33 0%, #0a1529 30%, #050d1a 100%);
+            color: #f0f8ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(120, 119, 198, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(255, 0, 0, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            padding: 40px 0 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: #FFD700;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.1);
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.6rem;
+            color: #a8d8ff;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            filter: blur(0.5px);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            margin: 40px 0 60px;
+            perspective: 1000px;
+        }
+        
+        .tree-container {
+            flex: 1;
+            min-width: 320px;
+            max-width: 550px;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .tree {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        /* Gerçekçi yılbaşı ağacı */
+        .tree-body {
+            position: absolute;
+            width: 300px;
+            height: 450px;
+            background: linear-gradient(90deg, 
+                #0d520d 0%, 
+                #0f6b0f 25%, 
+                #118011 50%, 
+                #0f6b0f 75%, 
+                #0d520d 100%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 80px;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 100, 0, 0.7),
+                0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        .tree-body::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: -20px;
+            background: linear-gradient(90deg, 
+                #0f6b0f 0%, 
+                #139613 25%, 
+                #17b017 50%, 
+                #139613 75%, 
+                #0f6b0f 100%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: -1;
+        }
+
+        .tree-body::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 20px;
+            right: 20px;
+            bottom: -40px;
+            background: linear-gradient(90deg, 
+                #139613 0%, 
+                #17b017 25%, 
+                #1bd01b 50%, 
+                #17b017 75%, 
+                #139613 100%);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: -2;
+        }
+        
+        .tree-trunk {
+            position: absolute;
+            width: 50px;
+            height: 100px;
+            background: linear-gradient(90deg, #8B4513, #A0522D, #8B4513);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 
+                inset 0 0 15px rgba(101, 67, 33, 0.8),
+                0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        /* Gerçekçi süsler */
+        .ornament {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 
+                0 0 15px currentColor,
+                0 0 30px rgba(255, 255, 255, 0.3),
+                inset 0 5px 15px rgba(255, 255, 255, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ornament:hover {
+            transform: scale(1.3);
+            box-shadow: 
+                0 0 25px currentColor,
+                0 0 40px rgba(255, 255, 255, 0.5);
+        }
+
+        .ornament::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: gold;
+            border-radius: 2px;
+        }
+        
+        .star {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: gold;
+            font-size: 5rem;
+            text-shadow: 
+                0 0 20px gold,
+                0 0 40px gold,
+                0 0 60px rgba(255, 215, 0, 0.5);
+            z-index: 20;
+            animation: starGlow 3s infinite alternate;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+        
+        @keyframes starGlow {
+            0% { 
+                transform: translateX(-50%) rotate(0deg) scale(1);
+                text-shadow: 
+                    0 0 20px gold,
+                    0 0 40px gold;
+            }
+            100% { 
+                transform: translateX(-50%) rotate(10deg) scale(1.1);
+                text-shadow: 
+                    0 0 30px gold,
+                    0 0 60px gold,
+                    0 0 90px rgba(255, 215, 0, 0.7);
+            }
+        }
+        
+        .wish-container {
+            flex: 1;
+            min-width: 320px;
+            max-width: 550px;
+            padding: 40px 35px;
+            background: rgba(10, 20, 40, 0.85);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.5), 
+                transparent);
+        }
+        
+        .wish-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #FFD700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .wish-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+        
+        .wish-text {
+            font-size: 2rem;
+            line-height: 1.8;
+            color: #e6f2ff;
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 35px;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.1);
+        }
+        
+        .highlight {
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.5),
+                0 0 20px rgba(255, 215, 0, 0.2);
+            font-size: 2.2rem;
+            display: block;
+            margin: 15px 0;
+            padding: 10px;
+            position: relative;
+        }
+
+        .highlight::before, .highlight::after {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+        }
+
+        .highlight::before {
+            left: -10px;
+        }
+
+        .highlight::after {
+            right: -10px;
+        }
+        
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #FFD700;
+            margin-top: 20px;
+            padding: 15px;
+            text-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.7),
+                0 0 30px rgba(255, 215, 0, 0.3);
+            position: relative;
+            display: inline-block;
+            letter-spacing: 3px;
+        }
+
+        .name::before, .name::after {
+            content: '🎄';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+
+        .name::before {
+            left: -30px;
+        }
+
+        .name::after {
+            right: -30px;
+        }
+        
+        .lights {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-around;
+            z-index: 2;
+        }
+        
+        .light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: lightFlash 2s infinite;
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        .light:nth-child(1) { background: #FF0000; animation-delay: 0s; }
+        .light:nth-child(2) { background: #FFD700; animation-delay: 0.4s; }
+        .light:nth-child(3) { background: #00FF00; animation-delay: 0.8s; }
+        .light:nth-child(4) { background: #00FFFF; animation-delay: 1.2s; }
+        .light:nth-child(5) { background: #FF69B4; animation-delay: 1.6s; }
+        
+        @keyframes lightFlash {
+            0%, 100% { 
+                opacity: 0.3; 
+                box-shadow: 0 0 5px currentColor;
+            }
+            50% { 
+                opacity: 1; 
+                box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+            }
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a8d8ff;
+            font-size: 1.2rem;
+            background: rgba(5, 15, 30, 0.7);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .new-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .present {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff0000, #ff6b6b);
+            border-radius: 10px;
+            z-index: 3;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            animation: presentFloat 4s infinite ease-in-out;
+        }
+
+        .present::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 5px;
+        }
+
+        .present::after {
+            content: '🎁';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+        }
+
+        @keyframes presentFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .tree { height: 500px; }
+            .tree-body { width: 250px; height: 380px; }
+            .star { font-size: 4rem; top: -40px; }
+            .wish-title { font-size: 2.2rem; }
+            .wish-text { font-size: 1.7rem; }
+            .name { font-size: 2.8rem; }
+            .new-year { font-size: 2.5rem; letter-spacing: 5px; }
+            .main-content { gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <div class="container">
+        <header>
+            <div class="lights">
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+                <div class="light"></div>
+            </div>
+            <h1>Yeni Yıl Kutlu Olsun!</h1>
+            <p class="subtitle">2025'ten 2026'ya güzel bir yolculuk</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="tree-container">
+                <div class="tree">
+                    <div class="star">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="tree-body"></div>
+                    <div class="tree-trunk"></div>
+                    <div class="present"></div>
+                    
+                    <!-- Christmas ornaments -->
+                    <div class="ornament" style="top: 30%; left: 45%; width: 28px; height: 28px; background: radial-gradient(circle at 30% 30%, #FF0000, #8B0000);"></div>
+                    <div class="ornament" style="top: 45%; left: 60%; width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #FFD700, #B8860B);"></div>
+                    <div class="ornament" style="top: 60%; left: 40%; width: 26px; height: 26px; background: radial-gradient(circle at 30% 30%, #0000FF, #00008B);"></div>
+                    <div class="ornament" style="top: 35%; left: 55%; width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #32CD32, #006400);"></div>
+                    <div class="ornament" style="top: 50%; left: 35%; width: 30px; height: 30px; background: radial-gradient(circle at 30% 30%, #FF69B4, #8B008B);"></div>
+                    <div class="ornament" style="top: 65%; left: 55%; width: 25px; height: 25px; background: radial-gradient(circle at 30% 30%, #00FFFF, #008B8B);"></div>
+                    <div class="ornament" style="top: 40%; left: 65%; width: 23px; height: 23px; background: radial-gradient(circle at 30% 30%, #FFA500, #FF8C00);"></div>
+                </div>
+            </div>
+            
+            <div class="wish-container">
+                <h2 class="wish-title">Yeni Yılda Tek Dileğim</h2>
+                <div class="wish-text">
+                    Herkes yılbaşına girerken,<br>
+                    <span class="highlight">Yılbaşı ağacı sana girsin!</span>
+                </div>
+                <div class="name">CEYHUN</div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="new-year">2026</div>
+            <p>Bu yeni yılın size ve sevdiklerinize neşe ve huzur getirmesini dileriz.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #88c1ff;">Sayfayı yenileyerek havai fişek efektini tekrar görebilirsiniz.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Daha gerçekçi kar efektini oluştur
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 150;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                
+                // Rastgele boyut
+                const size = Math.random() * 6 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                
+                // Rastgele başlangıç pozisyonu
+                snowflake.style.left = `${Math.random() * 100}%`;
+                snowflake.style.top = `${Math.random() * -20}%`;
+                
+                // Rastgele düşme süresi
+                const duration = Math.random() * 15 + 10;
+                const delay = Math.random() * 10;
+                const sway = Math.random() * 100 - 50;
+                const opacity = Math.random() * 0.7 + 0.3;
+                
+                // Rastgele yatay hareket
+                const swayAnimation = `
+                    @keyframes swayFall${i} {
+                        0% {
+                            transform: translateX(0) translateY(0) rotate(0deg);
+                            opacity: ${opacity};
+                        }
+                        100% {
+                            transform: translateX(${sway}px) translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                
+                const style = document.createElement('style');
+                style.textContent = swayAnimation;
+                document.head.appendChild(style);
+                
+                snowflake.style.animation = `swayFall${i} ${duration}s linear ${delay}s infinite`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // Daha gerçekçi havai fişek efekti
+        function createFireworks() {
+            const fireworksContainer = document.getElementById('fireworks');
+            const fireworkCount = 8;
+            
+            for (let i = 0; i < fireworkCount; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    const x = Math.random() * 80 + 10;
+                    const y = Math.random() * 60 + 20;
+                    
+                    firework.style.position = 'absolute';
+                    firework.style.left = `${x}%`;
+                    firework.style.top = `${y}%`;
+                    firework.style.width = '4px';
+                    firework.style.height = '4px';
+                    firework.style.borderRadius = '50%';
+                    firework.style.backgroundColor = getRandomColor();
+                    firework.style.boxShadow = `0 0 10px ${firework.style.backgroundColor}`;
+                    
+                    fireworksContainer.appendChild(firework);
+                    
+                    // Gerçekçi yükselme efekti
+                    let currentY = y;
+                    const riseInterval = setInterval(() => {
+                        currentY -= 0.5;
+                        firework.style.top = `${currentY}%`;
+                        
+                        if (currentY <= 15) {
+                            clearInterval(riseInterval);
+                            explodeFirework(firework);
+                        }
+                    }, 20);
+                    
+                }, i * 800);
+            }
+        }
+        
+        // Gerçekçi havai fişek patlama efekti
+        function explodeFirework(firework) {
+            const particles = 80;
+            const color = firework.style.backgroundColor;
+            const x = parseFloat(firework.style.left);
+            const y = parseFloat(firework.style.top);
+            
+            firework.remove();
+            
+            for (let i = 0; i < particles; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.left = `${x}%`;
+                particle.style.top = `${y}%`;
+                particle.style.width = '3px';
+                particle.style.height = '3px';
+                particle.style.borderRadius = '50%';
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 8px ${color}`;
+                
+                document.getElementById('fireworks').appendChild(particle);
+                
+                // Daha gerçekçi fizik
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 2 + 0.5;
+                const vx = Math.cos(angle) * speed;
+                const vy = Math.sin(angle) * speed;
+                const gravity = 0.05;
+                
+                let posX = x;
+                let posY = y;
+                let velocityY = vy;
+                let opacity = 1;
+                
+                const moveParticle = setInterval(() => {
+                    posX += vx;
+                    posY += velocityY;
+                    velocityY += gravity;
+                    opacity -= 0.01;
+                    
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity <= 0 || posY > 100) {
+                        clearInterval(moveParticle);
+                        particle.remove();
+                    }
+                }, 30);
+            }
+            
+            // Parlama efekti
+            const glow = document.createElement('div');
+            glow.style.position = 'absolute';
+            glow.style.left = `${x}%`;
+            glow.style.top = `${y}%`;
+            glow.style.width = '0px';
+            glow.style.height = '0px';
+            glow.style.borderRadius = '50%';
+            glow.style.backgroundColor = color;
+            glow.style.transform = 'translate(-50%, -50%)';
+            glow.style.boxShadow = `0 0 50px 20px ${color}`;
+            glow.style.opacity = '0.7';
+            glow.style.transition = 'all 0.5s ease-out';
+            
+            document.getElementById('fireworks').appendChild(glow);
+            
+            setTimeout(() => {
+                glow.style.width = '100px';
+                glow.style.height = '100px';
+                glow.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => {
+                glow.remove();
+            }, 600);
+        }
+        
+        // Rastgele renk üret
+        function getRandomColor() {
+            const colors = [
+                '#FF0000', '#FFD700', '#00FF00', '#0000FF', 
+                '#FF69B4', '#00FFFF', '#FFA500', '#FF00FF',
+                '#00FF7F', '#9370DB'
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Sayfa yüklendiğinde efektleri başlat
+        document.addEventListener('DOMContentLoaded', function() {
+            createSnowflakes();
+            
+            // Sayfa yüklendikten 1 saniye sonra havai fişek başlat
+            setTimeout(() => {
+                createFireworks();
+            }, 1000);
+            
+            // Her 5 saniyede bir havai fişek
+            setInterval(() => {
+                createFireworks();
+            }, 5000);
+            
+            // Süsleme etkileşimi
+            const ornaments = document.querySelectorAll('.ornament');
+            ornaments.forEach(ornament => {
+                ornament.addEventListener('click', function() {
+                    const originalTransform = this.style.transform;
+                    this.style.transform = originalTransform + ' scale(1.4)';
+                    
+                    // Tıklama efekti
+                    const clickEffect = document.createElement('div');
+                    clickEffect.style.position = 'absolute';
+                    clickEffect.style.left = '50%';
+                    clickEffect.style.top = '50%';
+                    clickEffect.style.transform = 'translate(-50%, -50%)';
+                    clickEffect.style.width = '40px';
+                    clickEffect.style.height = '40px';
+                    clickEffect.style.borderRadius = '50%';
+                    clickEffect.style.backgroundColor = this.style.background;
+                    clickEffect.style.opacity = '0.7';
+                    clickEffect.style.animation = 'pulse 0.5s ease-out';
+                    
+                    this.appendChild(clickEffect);
+                    
+                    setTimeout(() => {
+                        this.style.transform = originalTransform;
+                        clickEffect.remove();
+                    }, 300);
+                });
+            });
+            
+            // Yıldıza tıklama efekti
+            const star = document.querySelector('.star');
+            star.addEventListener('click', function() {
+                this.style.transform = 'translateX(-50%) scale(1.3)';
+                
+                setTimeout(() => {
+                    this.style.transform = 'translateX(-50%) scale(1)';
+                }, 200);
+                
+                // Yıldız tıklandığında özel havai fişek
+                createFireworks();
+            });
+        });
+        
+        // Fare hareketi ile ışıkların parlaması
+        document.addEventListener('mousemove', function(e) {
+            const lights = document.querySelectorAll('.light');
+            const x = e.clientX / window.innerWidth;
+            
+            lights.forEach((light, index) => {
+                light.style.animationDelay = `${(x * 2 + index * 0.2) % 2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
